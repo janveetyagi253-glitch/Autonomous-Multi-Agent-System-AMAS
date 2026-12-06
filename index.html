@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h2>EduManage</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active" data-target="dashboard-section">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </li>
+                <li data-target="students-section">
+                    <i class="fa-solid fa-users"></i> Students
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="theme-toggle-btn" id="themeToggleBtn">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                    <span id="themeText">Dark Mode</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <div class="menu-toggle" id="menuToggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </div>
+                    <div class="header-title">
+                        <h1 id="pageTitle">Dashboard</h1>
+                    </div>
+                </div>
+                <div class="header-user">
+                    <button class="theme-toggle-btn-mobile" id="themeToggleBtnMobile" title="Toggle Theme">
+                        <i class="fa-solid fa-moon" id="themeIconMobile"></i>
+                    </button>
+                    <div class="header-divider"></div>
+                    <div class="user-profile">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="Admin">
+                        <div class="user-info">
+                            <span>Admin User</span>
+                            <small>Administrator</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Sections -->
+            <div class="content-body">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-blue">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3>Total Students</h3>
+                                <p id="totalStudentsCount">0</p>
+                                <span class="stat-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> Enrolled active</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-green">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3>Active Courses</h3>
+                                <p id="totalCoursesCount">0</p>
+                                <span class="stat-trend positive"><i class="fa-solid fa-layer-group"></i> Categories</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-orange">
+                                <i class="fa-solid fa-database"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3>Records Managed</h3>
+                                <p id="totalRecordsCount">0</p>
+                                <span class="stat-trend neutral"><i class="fa-solid fa-shield-halved"></i> Secure Storage</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-recent">
+                        <div class="card-header">
+                            <h2>Recent Students</h2>
+                            <button class="btn btn-primary" id="gotoStudentsBtn">View All</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table id="recentStudentsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Roll No</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Course</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamically filled -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Students Section -->
+                <section id="students-section" class="section">
+                    <div class="action-bar">
+                        <div class="search-filter-group">
+                            <div class="search-box">
+                                <i class="fa-solid fa-search"></i>
+                                <input type="text" id="searchInput" placeholder="Search by name or roll...">
+                            </div>
+                            <div class="filter-box">
+                                <select id="courseFilter">
+                                    <option value="">All Courses</option>
+                                    <option value="Computer Science">Computer Science</option>
+                                    <option value="Data Science">Data Science</option>
+                                    <option value="Business Administration">Business Administration</option>
+                                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                    <option value="Graphic Design">Graphic Design</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-secondary" id="exportCsvBtn">
+                                <i class="fa-solid fa-file-arrow-down"></i> Export CSV
+                            </button>
+                            <button class="btn btn-primary" id="openAddModalBtn">
+                                <i class="fa-solid fa-plus"></i> Add Student
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-responsive">
+                            <table id="studentsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Roll No</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Course</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="studentsTableBody">
+                                    <!-- Dynamically filled -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="noResults" class="no-results hidden">
+                            <i class="fa-solid fa-folder-open"></i>
+                            <p>No student records found.</p>
+                        </div>
+                        <!-- Pagination -->
+                        <div class="pagination-container" id="paginationContainer">
+                            <div class="pagination-info" id="paginationInfo">
+                                Showing 0 to 0 of 0 entries
+                            </div>
+                            <div class="pagination-controls" id="paginationControls">
+                                <!-- Dynamically filled -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Student Modal -->
+    <div class="modal" id="studentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Student</h3>
+                <span class="close-modal" id="closeModalBtn">&times;</span>
+            </div>
+            <form id="studentForm" novalidate>
+                <input type="hidden" id="studentId">
+                <div class="form-group">
+                    <label for="rollNumber">Roll Number</label>
+                    <input type="text" id="rollNumber" placeholder="e.g. CS101">
+                    <small class="error-message" id="rollNumberError"></small>
+                </div>
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="e.g. John Doe">
+                    <small class="error-message" id="fullNameError"></small>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="e.g. john@example.com">
+                    <small class="error-message" id="emailError"></small>
+                </div>
+                <div class="form-group">
+                    <label for="course">Course</label>
+                    <select id="course">
+                        <option value="">Select Course</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Business Administration">Business Administration</option>
+                        <option value="Mechanical Engineering">Mechanical Engineering</option>
+                        <option value="Graphic Design">Graphic Design</option>
+                    </select>
+                    <small class="error-message" id="courseError"></small>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveStudentBtn">Save Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <h3>Confirm Deletion</h3>
+                <span class="close-modal" id="closeDeleteModalBtn">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="delete-icon-wrapper">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <p>Are you sure you want to delete <strong id="deleteStudentName">this student</strong>? This action cannot be undone.</p>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
